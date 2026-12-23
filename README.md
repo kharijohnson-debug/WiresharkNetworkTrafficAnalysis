@@ -3,13 +3,13 @@ Conducted SOC-focused network traffic analysis using Wireshark, examining DNS re
 
 Wireshark Network Traffic Analysis
 
-Project Overview
+## Project Overview
 
 This project documents a hands-on network traffic investigation conducted using Wireshark on macOS. The objective was to capture live network traffic, analyze Domain Name System (DNS) activity, examine packet-level communication, and identify potential indicators of suspicious network behavior.
 
 The investigation applied foundational Security Operations Center (SOC) analysis techniques, including packet inspection, DNS transaction correlation, protocol filtering, traffic visualization, and evidence-based reporting.
 
-Tools and Technologies
+## Tools and Technologies
 
 Wireshark: Packet capture, protocol analysis, and traffic visualization
 
@@ -21,7 +21,7 @@ Wireshark Display Filters: Targeted inspection of network activity
 
 Wireshark Statistics and I/O Graphs: Traffic measurement and visualization
 
-Investigation Objectives
+## Investigation Objectives
 
 Capture and inspect live network traffic.
 
@@ -35,15 +35,15 @@ Analyze DNS traffic volume and query-response patterns.
 
 Document findings and determine whether the observed traffic provides evidence of malicious activity.
 
-Methodology
+## Methodology
 
-1. Network Traffic Capture
+### 1. Network Traffic Capture
 
 Captured approximately 25,086 packets using Wireshark on the Mac's Wi-Fi interface (en0).
 
 Applied the dns display filter to isolate DNS traffic from the broader network capture.
 
- ## DNS Query and Response Inspection
+ ### 2. DNS Query and Response Inspection
 ![DNS Packet Inspection](images/dns-packet-inspection.png)
 
 Inspected DNS packets to understand how the host requested domain name resolution and received responses.
@@ -64,44 +64,27 @@ Time-to-live (TTL) values
 
 One examined transaction involved the domain clients1.google.com, which resolved to 142.251.211.174, with an observed response time of approximately 119.616 milliseconds.
 
-3. DNS Anomaly Investigation
+### 3. DNS Anomaly Investigation
 ![DNS Long Query Investigation](images/dns-long-query-investigation.png)
 
 Applied targeted Wireshark display filters to investigate DNS behavior.
 
-Display Filter
+| Display Filter | Investigation Purpose |
+|---|---|
+| `dns` | Isolate DNS traffic |
+| `dns.flags.response == 0` | Identify DNS queries |
+| `dns.flags.response == 1` | Identify DNS responses |
+| `dns.flags.rcode == 3` | Identify NXDOMAIN responses |
+| `dns.qry.name.len > 50` | Identify longer DNS query names |
+| `dns.flags.response == 0 && dns.qry.name.len > 50` | Isolate long-domain DNS queries |
 
-Investigation Purpose
 
-dns
-
-Isolate DNS traffic
-
-dns.flags.response == 0
-
-Identify DNS queries
-
-dns.flags.response == 1
-
-Identify DNS responses
-
-dns.flags.rcode == 3
-
-Identify NXDOMAIN responses
-
-dns.qry.name.len > 50
-
-Identify longer DNS query names
-
-dns.flags.response == 0 && dns.qry.name.len > 50
-
-Isolate long-domain DNS queries
 
 The investigation identified several long DNS query names associated with common cloud and web services.
 
 Long domain names can warrant further investigation, but their length alone does not establish malicious activity or DNS tunneling.
 
-4. DNS Statistical Analysis
+### 4. DNS Statistical Analysis
 ![DNS Statistics](images/dns-statistics.png)
 
 Used Wireshark's DNS statistics to examine the captured traffic.
@@ -119,7 +102,7 @@ Used Wireshark's DNS statistics to examine the captured traffic.
 
 The observed query and response counts were balanced, with no DNS error responses reported in the analyzed sample.
 
-5. DNS Traffic Visualization
+### 5. DNS Traffic Visualization
 ![DNS Query and Response Graph](images/dns-query-response-graph.png)
 
 Configured Wireshark I/O Graphs to visualize DNS traffic over time.
@@ -134,7 +117,7 @@ Used a one-second interval to compare packet rates and identify traffic fluctuat
 
 The graph showed similar query and response activity patterns, with peak DNS traffic approaching approximately 50 packets per second.
 
-Security Findings
+## Security Findings
 
 Finding 1 — DNS Resolution Behavior
 
@@ -152,7 +135,7 @@ Finding 4 — Investigation Limitations
 
 The capture represented a short observation period. The absence of identified malicious DNS behavior does not establish that the network was free of threats.
 
-Conclusion
+## Conclusion
 
 This investigation demonstrated practical experience with network packet analysis, DNS protocol inspection, anomaly investigation, and traffic visualization using Wireshark.
 
@@ -172,7 +155,7 @@ Evidence-based technical reporting
 
 Distinguishing potential indicators from confirmed threats
 
-Future Improvements
+## Future Improvements
 
 Analyze longer network captures to establish baseline DNS behavior.
 
