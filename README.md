@@ -106,37 +106,16 @@ Long domain names can warrant further investigation, but their length alone does
 
 Used Wireshark's DNS statistics to examine the captured traffic.
 
-Metric
+| Metric | Observed Result |
+|---|---:|
+| DNS packets | 620 |
+| DNS queries | 310 |
+| DNS responses | 310 |
+| DNS retransmissions | 0 |
+| Unsolicited DNS responses | 0 |
+| DNS error responses | 0 |
+| Average response time | 22.98 ms |
 
-Observed Result
-
-DNS packets
-
-620
-
-DNS queries
-
-310
-
-DNS responses
-
-310
-
-DNS retransmissions
-
-0
-
-Unsolicited DNS responses
-
-0
-
-DNS error responses
-
-0
-
-Average response time
-
-22.98 ms
 
 The observed query and response counts were balanced, with no DNS error responses reported in the analyzed sample.
 
