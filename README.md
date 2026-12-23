@@ -166,3 +166,10 @@ Investigate DNS tunneling indicators in a controlled laboratory environment.
 Expand analysis to HTTP, TLS, and TCP traffic.
 
 Document additional investigations using packet captures and supporting evidence.
+
+
+## SOC Investigation Report
+
+A formal SOC investigation report was developed to document the investigation methodology, supporting evidence, security findings, risk assessment, and final disposition.
+
+[View Full SOC Investigation Report](SOC-Investigation-Report.md)
